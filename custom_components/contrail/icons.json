@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "select": { "page": { "default": "mdi:view-carousel" }, "music_mode": { "default": "mdi:music" }, "stream_mode": { "default": "mdi:led-strip-variant" } },
+    "switch": { "page_flights": { "default": "mdi:airplane" }, "page_radar": { "default": "mdi:radar" }, "page_clock": { "default": "mdi:clock-outline" }, "overhead": { "default": "mdi:airplane-alert" } },
+    "button": { "next_page": { "default": "mdi:skip-next" } },
+    "binary_sensor": { "overhead_active": { "default": "mdi:airplane-marker" } },
+    "event": { "overhead_event": { "default": "mdi:airplane-alert" } },
+    "sensor": {
+      "flights": { "default": "mdi:airplane" }, "callsign": { "default": "mdi:airplane-takeoff" }, "airline": { "default": "mdi:domain" },
+      "aircraft": { "default": "mdi:airplane-cog" }, "route": { "default": "mdi:map-marker-path" }, "altitude": { "default": "mdi:arrow-expand-up" },
+      "distance": { "default": "mdi:map-marker-distance" }, "page_shown": { "default": "mdi:monitor" }
+    }
+  },
+  "services": { "notify": { "service": "mdi:message-alert" } }
+}

@@ -1,2 +1,84 @@
-# ha-contrail
-Home-Assistant-Integration für contrail.flights LED-Anzeigen
+# contrail.flights für Home Assistant
+
+Integration für die LED-Flugzeug-Anzeige **[contrail.flights](https://contrail.flights)**: steuern, Flugdaten als Sensoren nutzen und eigene Meldungen aufs Panel schicken – komplett lokal, ohne Cloud und ohne MQTT-Broker.
+
+*English summary below.*
+
+## Funktionen
+
+| Entität | Wozu |
+|---|---|
+| **Licht** | Panel an/aus, Helligkeit |
+| **Auswahl „Seite“** | Flüge, Radar, Uhr & Wetter, Musik, Lichteffekte |
+| **Knopf „Nächste Seite“** | eine Seite weiterschalten |
+| **Schalter** | Seiten Flüge / Radar / Uhr im Wechsel, „Über dir!“-Hinweis |
+| **Auswahl Musik / Lichteffekte** | aus, im Wechsel, Vorrang |
+| **Sensoren** | Flüge in der Nähe, Flugnummer, Airline, Flugzeug, Route, Höhe, Entfernung, angezeigte Seite |
+| **Binärsensor „Flugzeug über dir“** | an, solange der Hinweis läuft |
+| **Ereignis „Überflug“** | bei jedem „Über dir!“ – ideal als Auslöser |
+| **Firmware** | zeigt an, wenn neuere Firmware bereitliegt |
+
+Dazu die Aktion **`contrail.notify`**: eine Meldung mit Symbol, Titel und Farbe auf dem Panel.
+
+## Voraussetzungen
+
+- contrail-Firmware **0.26.0** oder neuer
+- Home Assistant **2025.2** oder neuer
+- Tracker und Home Assistant im selben Netzwerk
+
+## Installation über HACS
+
+1. HACS öffnen → ⋮ → **Benutzerdefinierte Repositories**
+2. `https://github.com/contrailflights/ha-contrail` eintragen, Typ **Integration** → Hinzufügen
+3. „contrail.flights“ suchen → **Herunterladen** → Home Assistant neu starten
+4. Der Tracker wird automatisch gefunden: **Einstellungen → Geräte & Dienste → „Entdeckt“ → contrail → Konfigurieren**.
+   Falls nicht: **Integration hinzufügen → contrail.flights** und die Adresse eingeben (z. B. `contrail.local` oder die IP).
+
+## Beispiele
+
+**Meldung, wenn die Waschmaschine fertig ist**
+```yaml
+action: contrail.notify
+data:
+  device_id: <dein Tracker>
+  title: Haushalt
+  message: Waschmaschine fertig
+  icon: wash
+  color: [79, 216, 255]
+  duration: 15
+```
+
+**Panel nachts aus, morgens an**
+```yaml
+triggers:
+  - trigger: time
+    at: "23:00:00"
+actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.contrail_xxxx
+```
+
+**Handy-Nachricht bei jedem Überflug**
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.contrail_xxxx_uberflug
+actions:
+  - action: notify.mobile_app_dein_handy
+    data:
+      message: "{{ trigger.to_state.attributes.callsign }} fliegt gerade über dich"
+```
+
+Symbole für Meldungen: `info`, `bell`, `warn`, `door`, `window`, `wash`, `rain`, `trash`, `mail`, `power`, `car`, `home`, `check`, `thermo`.
+
+## Hinweise
+
+- Die Integration fragt den Tracker alle 5 Sekunden ab. Helligkeit, die über Home Assistant gesetzt wird, bleibt nach einem Neustart erhalten.
+- Firmware-Updates installiert der Tracker selbst (automatisch oder über seine Weboberfläche).
+
+---
+
+## English summary
+
+Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, and the action `contrail.notify` to show messages with an icon on the panel. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+.

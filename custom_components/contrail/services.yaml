@@ -1,0 +1,43 @@
+notify:
+  fields:
+    device_id:
+      required: true
+      selector:
+        device:
+          integration: contrail
+          multiple: true
+    message:
+      required: true
+      example: "Waschmaschine fertig"
+      selector:
+        text:
+          multiline: true
+    title:
+      required: false
+      example: "Haushalt"
+      selector:
+        text:
+    icon:
+      required: false
+      default: info
+      selector:
+        select:
+          translation_key: icon
+          options: [info, bell, warn, door, window, wash, rain, trash, mail, power, car, home, check, thermo]
+    color:
+      required: false
+      selector:
+        color_rgb:
+    duration:
+      required: false
+      default: 10
+      selector:
+        number:
+          min: 3
+          max: 300
+          unit_of_measurement: s
+    priority:
+      required: false
+      default: false
+      selector:
+        boolean:

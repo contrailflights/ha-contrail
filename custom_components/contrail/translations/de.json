@@ -1,0 +1,178 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "contrail.flights",
+        "description": "Adresse des Trackers, z. B. contrail.local oder 192.168.178.57.",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "contrail.flights",
+        "description": "Tracker {name} ({host}) gefunden. Einrichten?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Tracker nicht erreichbar. Adresse prüfen und Firmware ab 0.26 verwenden."
+    },
+    "abort": {
+      "already_configured": "Dieser Tracker ist schon eingerichtet.",
+      "cannot_connect": "Tracker nicht erreichbar."
+    }
+  },
+  "entity": {
+    "select": {
+      "page": {
+        "name": "Seite",
+        "state": {
+          "flights": "Flüge",
+          "radar": "Radar",
+          "clock": "Uhr & Wetter",
+          "music": "Musik",
+          "stream": "Lichteffekte"
+        }
+      },
+      "music_mode": {
+        "name": "Musik (Spotify)",
+        "state": {
+          "off": "Aus",
+          "rotate": "Im Wechsel",
+          "priority": "Vorrang"
+        }
+      },
+      "stream_mode": {
+        "name": "Lichteffekte",
+        "state": {
+          "off": "Aus",
+          "rotate": "Im Wechsel",
+          "priority": "Vorrang"
+        }
+      }
+    },
+    "switch": {
+      "page_flights": {
+        "name": "Seite Flüge"
+      },
+      "page_radar": {
+        "name": "Seite Radar"
+      },
+      "page_clock": {
+        "name": "Seite Uhr & Wetter"
+      },
+      "overhead": {
+        "name": "„Über dir!“-Hinweis"
+      }
+    },
+    "button": {
+      "next_page": {
+        "name": "Nächste Seite"
+      }
+    },
+    "binary_sensor": {
+      "overhead_active": {
+        "name": "Flugzeug über dir"
+      }
+    },
+    "event": {
+      "overhead_event": {
+        "name": "Überflug",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "overhead": "Über dir"
+            }
+          }
+        }
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    },
+    "sensor": {
+      "flights": {
+        "name": "Flüge in der Nähe"
+      },
+      "callsign": {
+        "name": "Flugnummer"
+      },
+      "airline": {
+        "name": "Airline"
+      },
+      "aircraft": {
+        "name": "Flugzeug"
+      },
+      "route": {
+        "name": "Route"
+      },
+      "altitude": {
+        "name": "Höhe"
+      },
+      "distance": {
+        "name": "Entfernung"
+      },
+      "page_shown": {
+        "name": "Angezeigte Seite"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "name": "Meldung anzeigen",
+      "description": "Zeigt eine Meldung mit Symbol auf dem Panel an.",
+      "fields": {
+        "device_id": {
+          "name": "Tracker",
+          "description": "Ein oder mehrere contrail-Tracker."
+        },
+        "message": {
+          "name": "Text",
+          "description": "Der Text der Meldung (wird umgebrochen)."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Optionale Überschrift in Farbe."
+        },
+        "icon": {
+          "name": "Symbol",
+          "description": "Symbol links bzw. oben."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Farbe für Symbol, Titel und Rahmen."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Anzeigedauer in Sekunden."
+        },
+        "priority": {
+          "name": "Vorrang",
+          "description": "Auch über einen laufenden „Über dir!“-Hinweis legen."
+        }
+      }
+    }
+  },
+  "selector": {
+    "icon": {
+      "options": {
+        "info": "Info",
+        "bell": "Glocke",
+        "warn": "Warnung",
+        "door": "Tür",
+        "window": "Fenster",
+        "wash": "Waschmaschine",
+        "rain": "Regen",
+        "trash": "Müll",
+        "mail": "Post",
+        "power": "Strom",
+        "car": "Auto",
+        "home": "Haus",
+        "check": "Haken",
+        "thermo": "Thermometer"
+      }
+    }
+  }
+}

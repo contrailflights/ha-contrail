@@ -1,0 +1,178 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "contrail.flights",
+        "description": "Address of the tracker, e.g. contrail.local or 192.168.178.57.",
+        "data": {
+          "host": "Host"
+        }
+      },
+      "zeroconf_confirm": {
+        "title": "contrail.flights",
+        "description": "Found tracker {name} ({host}). Set it up?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the tracker. Check the address and use firmware 0.26 or newer."
+    },
+    "abort": {
+      "already_configured": "This tracker is already configured.",
+      "cannot_connect": "Cannot reach the tracker."
+    }
+  },
+  "entity": {
+    "select": {
+      "page": {
+        "name": "Page",
+        "state": {
+          "flights": "Flights",
+          "radar": "Radar",
+          "clock": "Clock & weather",
+          "music": "Music",
+          "stream": "Light effects"
+        }
+      },
+      "music_mode": {
+        "name": "Music (Spotify)",
+        "state": {
+          "off": "Off",
+          "rotate": "In rotation",
+          "priority": "Priority"
+        }
+      },
+      "stream_mode": {
+        "name": "Light effects",
+        "state": {
+          "off": "Off",
+          "rotate": "In rotation",
+          "priority": "Priority"
+        }
+      }
+    },
+    "switch": {
+      "page_flights": {
+        "name": "Page flights"
+      },
+      "page_radar": {
+        "name": "Page radar"
+      },
+      "page_clock": {
+        "name": "Page clock & weather"
+      },
+      "overhead": {
+        "name": "Overhead alert"
+      }
+    },
+    "button": {
+      "next_page": {
+        "name": "Next page"
+      }
+    },
+    "binary_sensor": {
+      "overhead_active": {
+        "name": "Aircraft overhead"
+      }
+    },
+    "event": {
+      "overhead_event": {
+        "name": "Overflight",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "overhead": "Overhead"
+            }
+          }
+        }
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    },
+    "sensor": {
+      "flights": {
+        "name": "Flights nearby"
+      },
+      "callsign": {
+        "name": "Callsign"
+      },
+      "airline": {
+        "name": "Airline"
+      },
+      "aircraft": {
+        "name": "Aircraft"
+      },
+      "route": {
+        "name": "Route"
+      },
+      "altitude": {
+        "name": "Altitude"
+      },
+      "distance": {
+        "name": "Distance"
+      },
+      "page_shown": {
+        "name": "Page shown"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "name": "Show message",
+      "description": "Shows a message with an icon on the panel.",
+      "fields": {
+        "device_id": {
+          "name": "Tracker",
+          "description": "One or more contrail trackers."
+        },
+        "message": {
+          "name": "Text",
+          "description": "Message text (wrapped)."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional coloured heading."
+        },
+        "icon": {
+          "name": "Icon",
+          "description": "Icon on the left or top."
+        },
+        "color": {
+          "name": "Colour",
+          "description": "Colour of icon, title and frame."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Display time in seconds."
+        },
+        "priority": {
+          "name": "Priority",
+          "description": "Show even during an overhead alert."
+        }
+      }
+    }
+  },
+  "selector": {
+    "icon": {
+      "options": {
+        "info": "Info",
+        "bell": "Bell",
+        "warn": "Warning",
+        "door": "Door",
+        "window": "Window",
+        "wash": "Washing machine",
+        "rain": "Rain",
+        "trash": "Trash",
+        "mail": "Mail",
+        "power": "Power",
+        "car": "Car",
+        "home": "Home",
+        "check": "Check",
+        "thermo": "Thermometer"
+      }
+    }
+  }
+}
