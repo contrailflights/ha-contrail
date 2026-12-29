@@ -1,3 +1,5 @@
+<p align="center"><img src="custom_components/contrail/brand/logo@2x.png" alt="contrail.flights" width="420"></p>
+
 # contrail.flights für Home Assistant
 
 Integration für die LED-Flugzeug-Anzeige **[contrail.flights](https://contrail.flights)**: steuern, Flugdaten als Sensoren nutzen und eigene Meldungen aufs Panel schicken – komplett lokal, ohne Cloud und ohne MQTT-Broker.
@@ -31,7 +33,7 @@ Eigene Seite auf dem Panel mit Werten aus Home Assistant – z. B. PV-Leistung, 
 ## Voraussetzungen
 
 - contrail-Firmware **0.26.0** oder neuer (Smart-Home-Seite ab **0.27.0**)
-- Home Assistant **2025.2** oder neuer
+- Home Assistant **2025.2** oder neuer (Logo in der Oberfläche ab **2026.3**)
 - Tracker und Home Assistant im selben Netzwerk
 
 ## Installation über HACS
@@ -89,4 +91,4 @@ Symbole für Meldungen: `info`, `bell`, `warn`, `door`, `window`, `wash`, `rain`
 
 ## English summary
 
-Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, the action `contrail.notify` to show messages with an icon on the panel, and a *smart home page*: pick entities in the integration options and lay them out freely in the tracker's layout editor. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+.
+Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, the action `contrail.notify` to show messages with an icon on the panel, and a *smart home page*: pick entities in the integration options and lay them out freely in the tracker's layout editor. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+ (the logo shows from 2026.3).
