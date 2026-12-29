@@ -9,9 +9,9 @@ Integration für die LED-Flugzeug-Anzeige **[contrail.flights](https://contrail.
 | Entität | Wozu |
 |---|---|
 | **Licht** | Panel an/aus, Helligkeit |
-| **Auswahl „Seite“** | Flüge, Radar, Uhr & Wetter, Musik, Lichteffekte |
+| **Auswahl „Seite“** | Flüge, Radar, Uhr & Wetter, Smart Home, Musik, Lichteffekte |
 | **Knopf „Nächste Seite“** | eine Seite weiterschalten |
-| **Schalter** | Seiten Flüge / Radar / Uhr im Wechsel, „Über dir!“-Hinweis |
+| **Schalter** | Seiten Flüge / Radar / Uhr / Smart Home im Wechsel, „Über dir!“-Hinweis |
 | **Auswahl Musik / Lichteffekte** | aus, im Wechsel, Vorrang |
 | **Sensoren** | Flüge in der Nähe, Flugnummer, Airline, Flugzeug, Route, Höhe, Entfernung, angezeigte Seite |
 | **Binärsensor „Flugzeug über dir“** | an, solange der Hinweis läuft |
@@ -20,9 +20,17 @@ Integration für die LED-Flugzeug-Anzeige **[contrail.flights](https://contrail.
 
 Dazu die Aktion **`contrail.notify`**: eine Meldung mit Symbol, Titel und Farbe auf dem Panel.
 
+### Smart-Home-Seite
+
+Eigene Seite auf dem Panel mit Werten aus Home Assistant – z. B. PV-Leistung, Temperaturen, Türen und Fenster, Müllabfuhr:
+
+1. **Einstellungen → Geräte & Dienste → contrail → Konfigurieren**: die gewünschten Entitäten auswählen (höchstens 32). Home Assistant schickt ihre Zustände ab dann automatisch an den Tracker.
+2. Auf dem Tracker **Layout bearbeiten → Smart Home**: Werte, Namen, Symbole, Texte und eine Uhrzeit frei platzieren – mit Live-Vorschau. Farben können wechseln, wenn ein Wert über/unter einer Grenze liegt oder einen bestimmten Zustand hat (z. B. Tür „on“ → rot).
+3. **Speichern** – die Seite läuft dann im Wechsel mit Flügen, Radar und Uhr (Schalter „Seite Smart Home“).
+
 ## Voraussetzungen
 
-- contrail-Firmware **0.26.0** oder neuer
+- contrail-Firmware **0.26.0** oder neuer (Smart-Home-Seite ab **0.27.0**)
 - Home Assistant **2025.2** oder neuer
 - Tracker und Home Assistant im selben Netzwerk
 
@@ -81,4 +89,4 @@ Symbole für Meldungen: `info`, `bell`, `warn`, `door`, `window`, `wash`, `rain`
 
 ## English summary
 
-Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, and the action `contrail.notify` to show messages with an icon on the panel. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+.
+Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, the action `contrail.notify` to show messages with an icon on the panel, and a *smart home page*: pick entities in the integration options and lay them out freely in the tracker's layout editor. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+.

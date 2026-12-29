@@ -6,7 +6,7 @@ MANUFACTURER = "contrail.flights"
 SCAN_INTERVAL_SECONDS = 5
 
 # Seiten, wie die Firmware sie in /api/state meldet und annimmt
-PAGES = ["flights", "radar", "clock", "music", "stream"]
+PAGES = ["flights", "radar", "clock", "home", "music", "stream"]
 # Modi fuer Musik und Lichteffekte (0 = aus, 1 = im Wechsel, 2 = Vorrang)
 MODES = ["off", "rotate", "priority"]
 
@@ -19,3 +19,6 @@ BOARDS = {"hub75s3": "HUB75-Controller-S3", "mps3": "Adafruit Matrix Portal S3"}
 
 SERVICE_NOTIFY = "notify"
 EVENT_OVERHEAD = "overhead"
+
+CONF_ENTITIES = "entities"
+PUSH_FULL_SECONDS = 60          # alle Werte regelmaessig neu senden (z. B. nach Neustart des Trackers)

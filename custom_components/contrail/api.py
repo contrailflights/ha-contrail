@@ -40,6 +40,10 @@ class ContrailApi:
         """Werte setzen, z. B. on=False, bri=40, page="radar", page_radar=True."""
         return await self._request("POST", "/api/state", values)
 
+    async def push_values(self, entities: dict[str, dict[str, str]]) -> None:
+        """Zustaende fuer die Smart-Home-Seite: {"sensor.x": {"s": "21.4", "u": "°C", "n": "Wohnzimmer"}}."""
+        await self._request("POST", "/api/ha/values", {"entities": entities})
+
     async def notify(self, payload: dict[str, Any]) -> None:
         """Meldung auf dem Panel anzeigen."""
         await self._request("POST", "/api/notify", payload)

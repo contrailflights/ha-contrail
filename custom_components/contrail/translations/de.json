@@ -31,7 +31,8 @@
           "radar": "Radar",
           "clock": "Uhr & Wetter",
           "music": "Musik",
-          "stream": "Lichteffekte"
+          "stream": "Lichteffekte",
+          "home": "Smart Home"
         }
       },
       "music_mode": {
@@ -63,6 +64,9 @@
       },
       "overhead": {
         "name": "„Über dir!“-Hinweis"
+      },
+      "page_home": {
+        "name": "Seite Smart Home"
       }
     },
     "button": {
@@ -172,6 +176,17 @@
         "home": "Haus",
         "check": "Haken",
         "thermo": "Thermometer"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart-Home-Seite",
+        "description": "Diese Entitäten schickt Home Assistant an den Tracker (höchstens 32). Platziert werden sie im Layout-Editor des Trackers unter „Smart Home“.",
+        "data": {
+          "entities": "Entitäten"
+        }
       }
     }
   }

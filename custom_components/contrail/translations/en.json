@@ -31,7 +31,8 @@
           "radar": "Radar",
           "clock": "Clock & weather",
           "music": "Music",
-          "stream": "Light effects"
+          "stream": "Light effects",
+          "home": "Smart home"
         }
       },
       "music_mode": {
@@ -63,6 +64,9 @@
       },
       "overhead": {
         "name": "Overhead alert"
+      },
+      "page_home": {
+        "name": "Page smart home"
       }
     },
     "button": {
@@ -172,6 +176,17 @@
         "home": "Home",
         "check": "Check",
         "thermo": "Thermometer"
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart home page",
+        "description": "Home Assistant sends these entities to the tracker (32 at most). Place them in the tracker’s layout editor under “Smart home”.",
+        "data": {
+          "entities": "Entities"
+        }
       }
     }
   }

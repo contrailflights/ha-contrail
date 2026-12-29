@@ -12,8 +12,9 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
 from .api import ContrailApi, ContrailError
-from .const import DOMAIN, ICONS, SERVICE_NOTIFY
+from .const import CONF_ENTITIES, DOMAIN, ICONS, SERVICE_NOTIFY
 from .coordinator import ContrailCoordinator
+from .values import ValuePusher
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
@@ -99,7 +100,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ContrailConfigEntry) -> 
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+    # Smart-Home-Seite: ausgewaehlte Entitaeten an den Tracker senden
+    pusher = ValuePusher(hass, api, entry.options.get(CONF_ENTITIES, []))
+    await pusher.async_start()
+    entry.async_on_unload(pusher.async_stop)
+    entry.async_on_unload(entry.add_update_listener(_options_updated))
     return True
+
+
+async def _options_updated(hass: HomeAssistant, entry: ContrailConfigEntry) -> None:
+    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ContrailConfigEntry) -> bool:

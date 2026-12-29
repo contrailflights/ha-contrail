@@ -1,7 +1,7 @@
 {
   "entity": {
     "select": { "page": { "default": "mdi:view-carousel" }, "music_mode": { "default": "mdi:music" }, "stream_mode": { "default": "mdi:led-strip-variant" } },
-    "switch": { "page_flights": { "default": "mdi:airplane" }, "page_radar": { "default": "mdi:radar" }, "page_clock": { "default": "mdi:clock-outline" }, "overhead": { "default": "mdi:airplane-alert" } },
+    "switch": { "page_flights": { "default": "mdi:airplane" }, "page_radar": { "default": "mdi:radar" }, "page_clock": { "default": "mdi:clock-outline" }, "page_home": { "default": "mdi:home-assistant" }, "overhead": { "default": "mdi:airplane-alert" } },
     "button": { "next_page": { "default": "mdi:skip-next" } },
     "binary_sensor": { "overhead_active": { "default": "mdi:airplane-marker" } },
     "event": { "overhead_event": { "default": "mdi:airplane-alert" } },
