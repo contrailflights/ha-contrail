@@ -15,7 +15,7 @@ ICONS = [
     "trash", "mail", "power", "car", "home", "check", "thermo",
 ]
 
-BOARDS = {"hub75s3": "HUB75-Controller-S3", "mps3": "Adafruit Matrix Portal S3"}
+BOARDS = {"hub75s3": "HUB75-Controller-S3", "mps3": "ESP32-S3 (andere Module)"}
 
 SERVICE_NOTIFY = "notify"
 EVENT_OVERHEAD = "overhead"
