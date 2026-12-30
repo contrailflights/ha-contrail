@@ -32,7 +32,9 @@
           "clock": "Uhr & Wetter",
           "music": "Musik",
           "stream": "Lichteffekte",
-          "home": "Smart Home"
+          "home": "Smart Home",
+          "stats": "Statistik",
+          "airport": "Flughafen"
         }
       },
       "music_mode": {
@@ -67,6 +69,12 @@
       },
       "page_home": {
         "name": "Seite Smart Home"
+      },
+      "page_stats": {
+        "name": "Seite Statistik"
+      },
+      "page_airport": {
+        "name": "Seite Flughafen-Monitor"
       }
     },
     "button": {
@@ -120,6 +128,14 @@
       },
       "page_shown": {
         "name": "Angezeigte Seite"
+      },
+      "seen_today": {
+        "name": "Heute gesichtete Flugzeuge",
+        "unit_of_measurement": "Flugzeuge"
+      },
+      "seen_month": {
+        "name": "Diesen Monat gesichtete Flugzeuge",
+        "unit_of_measurement": "Flugzeuge"
       }
     }
   },

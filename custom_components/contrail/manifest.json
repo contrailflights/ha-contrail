@@ -1,13 +1,17 @@
 {
   "domain": "contrail",
   "name": "contrail.flights",
-  "codeowners": ["@contrailflights"],
+  "codeowners": [
+    "@contrailflights"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/contrailflights/ha-contrail",
   "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/contrailflights/ha-contrail/issues",
   "requirements": [],
-  "version": "0.2.1",
-  "zeroconf": ["_contrail._tcp.local."]
+  "version": "0.3.0",
+  "zeroconf": [
+    "_contrail._tcp.local."
+  ]
 }

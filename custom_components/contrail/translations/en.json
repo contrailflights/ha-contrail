@@ -32,7 +32,9 @@
           "clock": "Clock & weather",
           "music": "Music",
           "stream": "Light effects",
-          "home": "Smart home"
+          "home": "Smart home",
+          "stats": "Statistics",
+          "airport": "Airport"
         }
       },
       "music_mode": {
@@ -67,6 +69,12 @@
       },
       "page_home": {
         "name": "Page smart home"
+      },
+      "page_stats": {
+        "name": "Page statistics"
+      },
+      "page_airport": {
+        "name": "Page airport monitor"
       }
     },
     "button": {
@@ -120,6 +128,14 @@
       },
       "page_shown": {
         "name": "Page shown"
+      },
+      "seen_today": {
+        "name": "Aircraft seen today",
+        "unit_of_measurement": "aircraft"
+      },
+      "seen_month": {
+        "name": "Aircraft seen this month",
+        "unit_of_measurement": "aircraft"
       }
     }
   },

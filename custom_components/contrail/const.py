@@ -6,7 +6,7 @@ MANUFACTURER = "contrail.flights"
 SCAN_INTERVAL_SECONDS = 5
 
 # Seiten, wie die Firmware sie in /api/state meldet und annimmt
-PAGES = ["flights", "radar", "clock", "home", "music", "stream"]
+PAGES = ["flights", "radar", "clock", "home", "stats", "airport", "music", "stream"]
 # Modi fuer Musik und Lichteffekte (0 = aus, 1 = im Wechsel, 2 = Vorrang)
 MODES = ["off", "rotate", "priority"]
 

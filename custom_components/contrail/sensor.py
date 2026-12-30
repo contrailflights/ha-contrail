@@ -53,6 +53,9 @@ SENSORS = [
     ContrailSensorDescription(key="distance", value=lambda d: _number(_flight(d, "dist")), unit_from="dist",
                               state_class=SensorStateClass.MEASUREMENT),
     ContrailSensorDescription(key="page_shown", value=lambda d: d.get("page")),
+    # Statistik (ab Firmware 0.28): Zaehler auf dem Tracker
+    ContrailSensorDescription(key="seen_today", value=lambda d: d.get("seen_today"), state_class=SensorStateClass.MEASUREMENT),
+    ContrailSensorDescription(key="seen_month", value=lambda d: d.get("seen_month"), state_class=SensorStateClass.MEASUREMENT),
 ]
 
 

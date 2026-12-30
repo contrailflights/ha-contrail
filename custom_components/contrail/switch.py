@@ -11,7 +11,7 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from . import ContrailConfigEntry
 from .entity import ContrailEntity
 
-KEYS = ["page_flights", "page_radar", "page_clock", "page_home", "overhead"]
+KEYS = ["page_flights", "page_radar", "page_clock", "page_home", "page_stats", "page_airport", "overhead"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ContrailConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback) -> None:
