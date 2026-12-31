@@ -10,7 +10,7 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/contrailflights/ha-contrail/issues",
   "requirements": [],
-  "version": "0.3.1",
+  "version": "0.4.0",
   "zeroconf": [
     "_contrail._tcp.local."
   ]

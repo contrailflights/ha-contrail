@@ -18,6 +18,7 @@ Integration für die LED-Flugzeug-Anzeige **[contrail.flights](https://contrail.
 | **Sensoren** | Flüge in der Nähe, Flugnummer, Airline, Flugzeug, Route, Höhe, Entfernung, angezeigte Seite |
 | **Binärsensor „Flugzeug über dir“** | an, solange der Hinweis läuft |
 | **Ereignis „Überflug“** | bei jedem „Über dir!“ – ideal als Auslöser |
+| **Ereignis „Besonderer Flug“** | Notfall, Regierung, Militär, Sonderlackierung, seltener Typ … (ab Firmware 0.32.0) – mit `category`, `callsign`, `label`, `model` |
 | **Firmware** | zeigt an, wenn neuere Firmware bereitliegt |
 
 Dazu die Aktion **`contrail.notify`**: eine Meldung mit Symbol, Titel und Farbe auf dem Panel.
@@ -80,6 +81,21 @@ actions:
       message: "{{ trigger.to_state.attributes.callsign }} fliegt gerade über dich"
 ```
 
+**Handy-Nachricht bei besonderen Flügen**
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.contrail_xxxx_besonderer_flug
+actions:
+  - action: notify.mobile_app_dein_handy
+    data:
+      message: >-
+        Besonderer Flug: {{ trigger.to_state.attributes.callsign }}
+        {{ trigger.to_state.attributes.label or trigger.to_state.attributes.model }}
+        ({{ trigger.to_state.attributes.category }})
+```
+`category` ist einer der Werte `emergency`, `government`, `military`, `police_rescue`, `historic`, `special`, `special_livery`, `rare_type`, `first_type`.
+
 Symbole für Meldungen: `info`, `bell`, `warn`, `door`, `window`, `wash`, `rain`, `trash`, `mail`, `power`, `car`, `home`, `check`, `thermo`.
 
 ## Hinweise
@@ -91,4 +107,4 @@ Symbole für Meldungen: `info`, `bell`, `warn`, `door`, `window`, `wash`, `rain`
 
 ## English summary
 
-Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a firmware update entity, the action `contrail.notify` to show messages with an icon on the panel, and a *smart home page*: pick entities in the integration options and lay them out freely in the tracker's layout editor. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+ (the logo shows from 2026.3).
+Local Home Assistant integration for **contrail.flights** LED flight displays: light (on/off, brightness), page select, switches for pages and the overhead alert, flight sensors, an *overhead* event entity, a *special flight* event entity (emergency, government, military, special livery, rare type …; firmware 0.32.0+), a firmware update entity, the action `contrail.notify` to show messages with an icon on the panel, and a *smart home page*: pick entities in the integration options and lay them out freely in the tracker's layout editor. Install via HACS as a custom repository (type *Integration*); trackers are discovered automatically via Zeroconf. Requires tracker firmware 0.26.0+ and Home Assistant 2025.2+ (the logo shows from 2026.3).

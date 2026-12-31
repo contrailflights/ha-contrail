@@ -97,6 +97,16 @@
             }
           }
         }
+      },
+      "special_event": {
+        "name": "Besonderer Flug",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "special_flight": "Besonderer Flug"
+            }
+          }
+        }
       }
     },
     "update": {

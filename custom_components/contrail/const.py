@@ -19,6 +19,7 @@ BOARDS = {"hub75s3": "HUB75-Controller-S3", "mps3": "ESP32-S3 (andere Module)"}
 
 SERVICE_NOTIFY = "notify"
 EVENT_OVERHEAD = "overhead"
+EVENT_SPECIAL = "special_flight"
 
 CONF_ENTITIES = "entities"
 PUSH_FULL_SECONDS = 60          # alle Werte regelmaessig neu senden (z. B. nach Neustart des Trackers)

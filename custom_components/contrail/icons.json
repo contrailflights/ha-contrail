@@ -47,6 +47,9 @@
     "event": {
       "overhead_event": {
         "default": "mdi:airplane-alert"
+      },
+      "special_event": {
+        "default": "mdi:star-circle"
       }
     },
     "sensor": {
